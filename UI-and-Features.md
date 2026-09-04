@@ -1,0 +1,87 @@
+# UI & Features
+
+## Dark Mode
+
+Click the moon/sun icon in the navigation bar to toggle between light and dark mode.
+The preference is saved in the browser and persists across sessions.
+
+## Bucket Dropdown
+
+The bucket selector is a dropdown populated from the configured S3 server.
+Select a server first, then choose a bucket from the list.
+
+<!-- Screenshot: docs/screenshots/bucket-dropdown.png -->
+
+## Upload
+
+The upload button (&#8595; arrow) in the navigation bar opens a dialog to upload local files
+to any configured server and bucket. Choose server, bucket and an optional prefix
+(suggestions from your favorites and search history), then pick one or more files.
+
+<!-- Screenshot: docs/screenshots/upload.png -->
+
+## Favorites & History
+
+**Favorites** save a named combination of **server + bucket + prefix template + key** for quick reuse.
+They are stored in the browser's `localStorage` — no server-side state required.
+
+**Search history** is maintained automatically. Every submitted search combination is saved and the most recent entries are shown in the combobox.
+
+The combobox input at the top of the page searches both favorites and history as you type:
+- Favorites are shown with a ★ icon and can be deleted via the × button in the dropdown
+- History entries are shown with a ↻ icon and appear in order of last use
+- Use the **trash icon** next to the input to clear the search history
+- Click the **bookmark icon** in the search panel header to save the current search as a favorite
+
+## Results Panel
+
+- Click the maximize icon to expand the results panel to full width
+- A resolved prefix popover shows the computed S3 path on hover
+
+<!-- Screenshot: docs/screenshots/results.png -->
+
+## Sorting
+
+Click any column header (**Name**, **Size**, **Last Modified**) to sort the results.
+Click the same header again to reverse the sort direction.
+
+- The active sort column is indicated by an up/down arrow
+- Sort state is preserved when navigating away and back (e.g. to Settings or Help)
+- A new search resets sorting to the default (Name, ascending)
+
+## Selection
+
+The selection lets you collect objects across multiple searches as **batches** and download them all at once as a ZIP file.
+
+**Adding items:**
+- Select individual rows with the checkboxes and click the **cart-plus** icon
+- Or click the **cart-check** icon to add all currently filtered results as a single batch
+
+**Selection page (`/cart`):**
+- Each batch shows its server, bucket, prefix, applied filters, object count and total size
+- Tick batch checkboxes and use **Move selected**, **Delete selected** or **Download as ZIP** — all actions operate on the **selected** batches only
+- Move / delete / download are blocked when the selection spans **multiple servers or buckets**
+- **Clear selection** removes all batches
+
+The selection persists across searches and page navigations within the same session.
+Duplicate batches (same server, bucket, and key set) are not added twice.
+
+## Move & Delete Objects
+
+Open the row context menu (right-click a result row or use the &#8942; button) to access per-object actions:
+- **Move** – opens a dialog to enter the target key in the same bucket. Move is implemented as S3 **copy + delete**: the source is only deleted after a successful copy. If an object already exists at the target, the move is **skipped and reported** instead of overwritten.
+- **Delete** – permanently deletes the object after a confirmation dialog.
+
+Both actions also work as **batch operations** on the selection page (`/cart`). Batch moves replace the **object's own folder** (everything up to the last `/`) with the target prefix: `data/shard-00/test1/file.odt` moved to `archive/` becomes `archive/file.odt`. Objects keep only their file name — files collected from subfolders are moved **flat** into the target prefix. You only enter the target prefix; the source folder is taken from each object's key.
+
+> **Skip semantics:** Objects whose target key already exists are **not overwritten** — they are skipped and recorded as `SKIPPED` in the **Action History**. When you move many objects at once (e.g. hundreds), it is **your responsibility** to ensure target keys are unique; otherwise objects are skipped. Check the Action History (`/history`) to see exactly what was moved, skipped or failed.
+
+Every action (successful, skipped or failed) is recorded in the **Action History**.
+
+## Object Tags
+
+Every result row has a **&#8942; button** that opens the row context menu; right-clicking the row does the same. The menu offers download, copy download link, show tags, move and delete. The read-only **tags dialog** shows the S3 tags of the object, fetched live from the server (key/value pairs); an object without tags shows "no tags" instead of an error. Seeded test data is tagged with `type=testdata` and `loader=seedrunner`. The same context menu pattern is used consistently on the **Key Check** and **Snapshots** pages for their per-row actions.
+
+## Action History (`/history`)
+
+Every move, delete and upload is logged as an audit entry in `~/.bucketeer/actions/actions.jsonl` with timestamp, action (move/delete/upload), origin (results/selection), server, bucket, source key, status (moved/skipped/deleted/uploaded/failed), and for failed operations the error message. On the Action History page you can review the log, clear it, or download it as JSON.

@@ -1,1 +1,35 @@
-Welcome to the bucketeer wiki!
+# Bucketeer
+
+A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
+
+> **Latest version: 0.7.4 — 2026-08-31**
+
+## Features
+
+- Browse & search paginated results, client-side filtering by name, size and last-modified date, sortable columns
+- Prefix templates that build S3 prefixes dynamically with functions and date placeholders
+- Favorites & history for quick reuse of common searches
+- Selection & bulk download as ZIP
+- Move & delete objects (single and batch)
+- File upload (single or multiple files) into any configured bucket
+- Object tags via the row context menu
+- Action history for every move/delete/upload
+- Snapshots of query results, compared over time (added / removed / changed)
+- Key Check: verify keys from a CSV against S3
+- Text Tools: Base64 / URL encoders, timestamp conversion, JSON, SHA-256
+- Zero-config security — S3 credentials encrypted at rest
+- Built on Spring Boot 4 (Java 21); UI in German / English / Spanish; dark mode
+
+## Documentation
+
+- [Getting Started](Getting-Started) — run the app (jar, Docker/Podman), custom port, test data, encryption key
+- [Configuration](Configuration) — application settings
+- [S3 Server Configuration](S3-Server-Configuration) — add, edit and test S3 servers
+- [UI & Features](UI-and-Features) — dark mode, upload, favorites & history, results, sorting, selection, move & delete, object tags, action history
+- [Prefix Templates](Prefix-Templates) — syntax, references, functions, wildcard and chaining
+- [Prefix Template Examples](Prefix-Template-Examples) — 12 worked examples
+- [Query & Filtering](Query-and-Filtering) — how searches and filters work
+- [Snapshots](Snapshots) — save query results, compare over time, retention
+- [Key Check](Key-Check) — verify keys from a CSV against S3
+- [Text Tools](Text-Tools) — encoding, timestamp and hashing utilities
+- [Development](Development) — brief notes on extending the app
