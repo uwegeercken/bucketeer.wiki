@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.7.4 — 2026-08-31**
+> **Latest version: 0.7.6 — 2026-09-05**
 
 ## Features
 
@@ -14,7 +14,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - File upload (single or multiple files) into any configured bucket
 - Object tags via the row context menu
 - Action history for every move/delete/upload
-- Snapshots of query results, compared over time (added / removed / changed)
+- Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan
 - Key Check: verify keys from a CSV against S3
 - Text Tools: Base64 / URL encoders, timestamp conversion, JSON, SHA-256
 - Zero-config security — S3 credentials encrypted at rest
@@ -29,7 +29,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - [Prefix Templates](Prefix-Templates) — syntax, references, functions, wildcard and chaining
 - [Prefix Template Examples](Prefix-Template-Examples) — 12 worked examples
 - [Query & Filtering](Query-and-Filtering) — how searches and filters work
-- [Snapshots](Snapshots) — save query results, compare over time, retention
+- [Snapshots](Snapshots) — save query results, compare over time, load a snapshot back into the results
 - [Key Check](Key-Check) — verify keys from a CSV against S3
 - [Text Tools](Text-Tools) — encoding, timestamp and hashing utilities
 - [Development](Development) — brief notes on extending the app

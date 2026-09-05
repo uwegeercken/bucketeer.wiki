@@ -32,6 +32,24 @@ Snapshots save the complete result set of a query (all objects under the searche
 - **Max objects per query** stops fetching after the given number of objects (`0` = unlimited)
 - If the limit is reached, the status line shows an amber **"limit reached"** hint – not all objects were loaded
 
----
+## Load into results
 
-> **Planned:** *Snapshot query* — query a saved snapshot (as an offline search layer) instead of the live bucket/prefix, for fast point lookups without repeated S3 scans.
+A saved snapshot can be loaded back into the results table on the main page. The data is read from the snapshot file, so **no S3 scan is needed** – the query is resolved from the stored Parquet data.
+
+**How to use it:**
+1. Open the **Snapshots** page (navbar bookmarks icon → `/snapshots`)
+2. Open the snapshot row's &#8942; context menu and choose **Load into results**
+3. You are redirected to the main page; the results table is filled with the snapshot's objects
+4. The search section is prefilled with the snapshot's **server, bucket and prefix**, and the status line shows the snapshot's **date and time** (where the query's load time is normally shown)
+5. All regular results features keep working on the snapshot data: **filtering** (name / size / date), **sorting**, pagination, the info popover, selection & batch operations, export and saving a new snapshot
+
+**Why use it:**
+- Quick point lookups and filtering on a historical result set without repeating the S3 pagination – especially useful for large buckets
+- Re-inspect the stored objects at the time of the snapshot, even after things changed on the server
+- The data comes from the local Parquet file and works even if the S3 server is not reachable (displaying and filtering still work; server-dependent features such as move/delete/download need the live server)
+- Combined with a **new search**, the snapshot's server/bucket/prefix can be used as a starting point for a fresh, live scan
+
+**Notes:**
+- Loading a snapshot **replaces the current query results** (the in-memory result set). The snapshot's server is only shown in the header as a hint – a new search still runs against the currently selected server
+- The size filter matches the size displayed in the table (rounded to two decimal places), so a filter at the exact displayed value keeps the object visible
+- **Clear results** (the × icon in the results title bar) empties the loaded snapshot and resets the query session; the search form stays filled

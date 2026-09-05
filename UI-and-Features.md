@@ -38,6 +38,15 @@ The combobox input at the top of the page searches both favorites and history as
 - Click the maximize icon to expand the results panel to full width
 - A resolved prefix popover shows the computed S3 path on hover
 
+**Status line:** once the query finishes, the status line shows
+- how many objects were loaded (`1250 objects loaded.`)
+- how long the query took and at what wall-clock time it finished, e.g. `[14:32:05] · 12.4s`
+- an amber `limit reached` hint when the configured **max objects** limit stopped the query early
+
+**Clear results (× icon):** the button on the right side of the results title bar empties the results table and resets the query session (search form, favorites and history stay untouched). Use it to start fresh without navigating away — a re-render of the page keeps the results cleared.
+
+When a **snapshot is loaded into the results** (see [Snapshots](Snapshots)), the status line shows the snapshot's save date and time instead of a load duration.
+
 <!-- Screenshot: docs/screenshots/results.png -->
 
 ## Sorting

@@ -7,7 +7,7 @@ Once loading is complete, the results can be filtered without additional S3 requ
 | Filter | Description |
 |--------|-------------|
 | **Name contains** | [Regular expression](https://duckdb.org/docs/stable/sql/functions/regular_expressions.html) match on the object key |
-| **Size min / max (KB)** | Filter by object size in kilobytes |
+| **Size min / max (KB)** | Filter by object size in kilobytes. The filter compares the size rounded to two decimals — the same value shown in the **Size** column — so an object displayed as `11,43 KB` stays visible when you filter at `min 11,43` |
 | **Date from / to** | Filter by last-modified date |
 
 All timestamps are displayed in the **local timezone** — results, action history, key check and snapshots alike. The timezone can be changed on the **Settings** page (default: the system timezone); the **Date from / to** filters use the same timezone for their day boundaries.
