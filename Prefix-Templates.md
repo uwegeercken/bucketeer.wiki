@@ -36,6 +36,8 @@ Inside a function call, the first argument is a **reference**:
 | `left(ref, n)` | 1 ref + 1 arg | First `n` characters; truncates if shorter                |
 | `right(ref, n)` | 1 ref + 1 arg | Last `n` characters; truncates if shorter                 |
 | `substring(ref, start, len)` | 1 ref + 2 args | From `start` (0-based), length `len`; truncates if needed |
+| `split(ref, delimiter, n)` | 1 ref + 2 args | Splits by `delimiter` (literal), returns part at 1-based index `n`; empty parts kept, out of range → empty |
+| `replace(ref, find, replacement)` | 1 ref + 2 args | Replaces **all** occurrences of `find` (literal) with `replacement`; empty `replacement` deletes `find` |
 | `upper(ref)` | 1 ref | Uppercase                                                 |
 | `lower(ref)` | 1 ref | Lowercase                                                 |
 | `repeat(ref)` | 1 ref | Returns the reference value unchanged (identity)          |
@@ -51,6 +53,17 @@ Inside a function call, the first argument is a **reference**:
 A `*` at the end of the **Key** field performs a prefix search:
 - Key `ABCDE*` → lists all objects whose key starts with `ABCDE` under the resolved prefix
 - Only trailing wildcards are supported (S3 native prefix listing)
+
+**With a prefix template**, the `*` is removed before the template is resolved, so the template
+functions never see a literal asterisk, and the search lists **all objects under the derived prefix**
+(the key is not appended):
+
+```
+Template:  data/{split(key, /, 2)}/    Key: 2024/12/photo*   → lists everything under data/12/
+```
+
+**With a literal prefix**, the star-less key is appended as usual:
+`prefix=data/` + `key=2024*` → lists objects under `data/2024…`.
 
 ## Function chaining
 
