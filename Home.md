@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.7.8 — 2026-09-09**
+> **Latest version: 0.7.9 — 2026-09-20**
 
 ## Features
 

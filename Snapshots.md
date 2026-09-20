@@ -2,15 +2,19 @@
 
 Snapshots save the complete result set of a query (all objects under the searched prefix) as a Parquet file with metadata. This allows comparing results over time to detect new, removed, or changed objects.
 
+> **Important:** A snapshot always contains the **full, unfiltered** object set that was loaded (all objects under the searched prefix). The on-screen filters (name contains, size range, date range) only refine the *view* of the current results and are **never** part of a snapshot.
+
 **Saving a snapshot:**
 - Run a query, then click the **bookmark-plus** icon in the results title bar
 - The snapshot is auto-named from the query parameters (e.g. `my-bucket / data/2024/*`)
 - The snapshot stores all objects under the prefix (unfiltered)
+- While the snapshot is being created, the save button shows a spinner so you can see that the creation is in progress
 
 **Snapshot list (navbar bookmarks icon → `/snapshots`):**
 - Dedicated page listing all saved snapshots with server, bucket, prefix, date and object count
 - **Compare selected** – select exactly two snapshots with checkboxes and click **Compare selected** to show a diff (added, removed, changed objects)
 - Both snapshots must have the same server, bucket and prefix to be comparable
+- **Repeat snapshot** – creates a new snapshot with the same parameters (server, bucket, prefix, key) against the *current* state of the objects (see below)
 - **Open in file manager** – reveals the snapshot parquet file in the OS file manager (via the snapshot row's &#8942; context menu)
 - **Delete** – removes a snapshot (via the snapshot row's &#8942; context menu)
 
@@ -53,3 +57,20 @@ A saved snapshot can be loaded back into the results table on the main page. The
 - Loading a snapshot **replaces the current query results** (the in-memory result set). The snapshot's server is only shown in the header as a hint – a new search still runs against the currently selected server
 - The size filter matches the size displayed in the table (rounded to two decimal places), so a filter at the exact displayed value keeps the object visible
 - **Clear results** (the × icon in the results title bar) empties the loaded snapshot and resets the query session; the search form stays filled
+
+## Repeat snapshot
+
+A snapshot can be *replayed* against the live server to capture the current state of the same search:
+
+**How to use it:**
+1. Open the **Snapshots** page (navbar bookmarks icon → `/snapshots`)
+2. Open any snapshot row's &#8942; context menu and choose **Repeat snapshot**
+3. Bucketeer runs the same query (server, bucket, prefix, key) synchronously against the **current** objects on the server – a spinner indicates the running creation
+4. On completion you are redirected to the snapshot list, where a **new** snapshot entry appears with the same auto-name but a fresh timestamp and object count
+5. The original snapshot is left untouched, so you can select both and **Compare selected** to see what changed since the old snapshot
+
+**Notes:**
+- The repeat runs against the snapshot's stored server; the selected server in the header is switched accordingly for this operation
+- Like every snapshot, a repeated snapshot contains the full unfiltered object set – on-screen view filters never apply
+- If the repeated query yields no objects, no snapshot is created and an error is shown
+- The name is derived from the snapshot's original parameters, so repeated snapshots of the same query share the same auto-name and are kept apart only by their creation timestamp and ID

@@ -107,7 +107,7 @@ Run the tests:
 mvn test
 ```
 
-Run the app locally (default port 8080, override with `--server.port`):
+Run the app locally (default port 8444, override with `--server.port`):
 
 ```bash
 mvn spring-boot:run
