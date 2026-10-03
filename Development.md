@@ -7,7 +7,7 @@ This is a short summary for developers who clone, build and run the project in a
 For performance and batch tests (deleting / moving large selections), Bucketeer can fill an S3-compatible server with deterministic test data — without the Spring context and without a web server:
 
 ```bash
-java -jar target/bucketeer-0.7.4.jar --seed
+java -jar target/bucketeer-0.8.3.jar --seed
 ```
 
 Default structure (3000 objects, 1–10 KB, spread over 20 shard prefixes):
@@ -42,14 +42,14 @@ Spreading the objects across multiple prefixes improves the listing and batch pe
 MinIO container (docker-compose):
 
 ```bash
-java -jar target/bucketeer-0.7.4.jar --seed --endpoint=http://localhost:9000 \
+java -jar target/bucketeer-0.8.3.jar --seed --endpoint=http://localhost:9000 \
   --access-key=admin --secret-key=admin123 --bucket=testdata --count=3000 --prefixes=20
 ```
 
 NetApp StorageGRID (without a valid certificate):
 
 ```bash
-java -jar target/bucketeer-0.7.4.jar --seed --endpoint=https://storagegrid:9000 \
+java -jar target/bucketeer-0.8.3.jar --seed --endpoint=https://storagegrid:9000 \
   --access-key=AKIA... --secret-key=... --no-verify-ssl --bucket=testdata
 ```
 
@@ -60,13 +60,13 @@ Every seeded object is tagged with `type=testdata` and `loader=seedrunner`, so s
 **Restore after a test** (empties the bucket and refills it):
 
 ```bash
-java -jar target/bucketeer-0.7.4.jar --seed --empty --count=3000 --prefixes=20
+java -jar target/bucketeer-0.8.3.jar --seed --empty --count=3000 --prefixes=20
 ```
 
 **Show the plan without writing anything**:
 
 ```bash
-java -jar target/bucketeer-0.7.4.jar --seed --dry-run
+java -jar target/bucketeer-0.8.3.jar --seed --dry-run
 ```
 
 The `--seed` mode starts neither Spring nor the web server; it detects the flag at any argument position and exits with code `0` (success) or `1` (error).
