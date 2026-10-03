@@ -2,9 +2,9 @@
 
 This page covers the application-level settings of Bucketeer. S3 server entries are managed separately — see [S3 Server Configuration](S3-Server-Configuration).
 
-## Application settings (`/settings`)
+## Application settings (dialog)
 
-The **Settings** page (`/settings`) groups user-editable options:
+The **Settings** dialog — opened from the gear icon in the header on every page — groups the user-editable options into blocks by topic:
 
 - **Query**
   - **Results per page** – pagination size for result sets (min 10, max 1000, default 100)
