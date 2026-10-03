@@ -38,6 +38,18 @@ bucketeer:
 
 The values requested by the browser are clamped to these ceilings, so a single running server can enforce consistent limits even across different browser settings. With `0` the cap is disabled — the browser value applies (if the browser also sends `0`, the default of 200 prefixes / 10 levels is used).
 
+## Search performance
+
+Bucketeer decides per query whether listing is worth parallelizing. After a cheap common-prefix scan (one `ListObjectsV2` call with delimiter `/`) it lists a bucket with **zero or one** top-level prefix sequentially (exactly like older versions), and a bucket with **more than one** prefix in parallel: one producer walks the level, and up to `bucketeer.query.parallelism` worker threads list each common prefix recursively. The result pages are merged on a single thread, so the result set is identical to sequential listing — only faster.
+
+```yaml
+bucketeer:
+  query:
+    parallelism: 4   # worker threads for parallel listing (default 4)
+```
+
+Set it to `1` or `0` to force sequential listing for every bucket (parallel listing is only used for values `>= 2`). The number of workers is additionally capped at 32.
+
 ## Upload limits
 
 The user-configurable upload limits (max file size / max request size) are enforced in the upload endpoint. A hard ceiling of **2 GB** is configured at the servlet level (`application.yml` → `spring.servlet.multipart`), so the configurable values can range freely below it. Files that exceed the configured max file size are rejected with a clear message and logged to the Action History as failed uploads.
