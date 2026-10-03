@@ -2,12 +2,13 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.8.0 — 2026-09-20**
+> **Latest version: 0.8.1 — 2026-10-03**
 
 ## Features
 
 - Browse & search paginated results, client-side filtering by name, size and last-modified date, sortable columns
 - Prefix templates that build S3 prefixes dynamically with functions and date placeholders
+- Bucket prefix scan: explore the common prefixes of any bucket level by level, with a clickable breadcrumb (sub-prefix counts), load-more pagination, client-side filter, and adoption of any prefix into the search field
 - Favorites & history for quick reuse of common searches
 - Selection & bulk download as ZIP
 - Move & delete objects (single and batch)
@@ -25,7 +26,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - [Getting Started](Getting-Started) — run the app (jar, Docker/Podman), custom port, test data, encryption key
 - [Configuration](Configuration) — application settings
 - [S3 Server Configuration](S3-Server-Configuration) — add, edit and test S3 servers
-- [UI & Features](UI-and-Features) — dark mode, upload, favorites & history, results, sorting, selection, move & delete, object tags, action history
+- [UI & Features](UI-and-Features) — dark mode, upload, favorites & history, results, sorting, selection, move & delete, object tags, action history, bucket scan
 - [Prefix Templates](Prefix-Templates) — syntax, references, functions, wildcard and chaining
 - [Prefix Template Examples](Prefix-Template-Examples) — 12 worked examples
 - [Query & Filtering](Query-and-Filtering) — how searches and filters work

@@ -12,6 +12,20 @@ Select a server first, then choose a bucket from the list.
 
 <!-- Screenshot: docs/screenshots/bucket-dropdown.png -->
 
+## Scan Bucket (Prefix Explorer)
+
+The folder icon (&#128193;) to the right of the bucket dropdown opens a scan dialog for the selected bucket.
+It lets you explore the **common prefixes** of the bucket level by level — no search prefix required.
+
+- **Drill-down**: click any entry to descend into it. Each entry is a folder whose name is relative to the current path; clicking the folder icon next to the prefix field adopts that prefix as your search prefix.
+- **Breadcrumb**: the current location is shown as a clickable path; every segment is preceded by the number of contained sub-prefixes in parentheses (e.g. `testdata (1) › events (16) › shard-00 (1)`, capped at `1000+`).
+- **Pagination**: only one page is fetched per request (`max prefixes per scan`). Use **Load more** to fetch the next page; at the end of a scan level clicking an entry or the level up button starts a fresh scan.
+- **Filter**: the filter field below the current prefix filters the already loaded entries client-side (case-insensitive substring). While a filter is active, *Load more* is hidden; clearing the filter restores the full loaded list.
+- **Current prefix**: read-only row showing the path of the currently listed level, with a copy button to adopt it into the search field.
+- **Limits**: only prefixes are listed — objects appear directly under a level are not shown. The scan stops at the configured **max scan depth** with a clear error message; leaf levels show "No prefixes found".
+
+The per-browser **max prefixes per scan** (i.e. page size) and **max scan depth** are configurable on the Settings page; the server enforces hard caps from `application.yml` when present (see [Configuration](Configuration)).
+
 ## Upload
 
 The upload button (&#8595; arrow) in the navigation bar opens a dialog to upload local files

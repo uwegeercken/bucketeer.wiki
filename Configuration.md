@@ -19,8 +19,24 @@ The **Settings** page (`/settings`) groups user-editable options:
 - **Upload**
   - **Max file size (MB)** – maximum size of a single uploaded file (default 100)
   - **Max request size (MB)** – maximum total size of an upload request (default 500)
+- **Scan**
+  - **Max prefixes per scan** – page size for the bucket prefix scan (min 10, max 5000, default 200)
+  - **Max scan depth (levels)** – how many levels below a bucket can be scanned (min 1, max 50, default 10)
 
-Settings that require no server state (page size, history sizes) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits) are persisted in `~/.bucketeer/settings.json`.
+Settings that require no server state (page size, history sizes) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits) are persisted in `~/.bucketeer/settings.json`. This is also true for the scan options: the scan page size and max depth live per browser.
+
+## Scan limits
+
+The scan page size and depth are additionally **capped server-side** via `application.yml`:
+
+```yaml
+bucketeer:
+  scan:
+    max-prefixes: 200   # hard ceiling for prefixes per scan level (0 = no cap)
+    max-depth: 10       # hard ceiling for scan levels below a bucket (0 = no cap)
+```
+
+The values requested by the browser are clamped to these ceilings, so a single running server can enforce consistent limits even across different browser settings. With `0` the cap is disabled — the browser value applies (if the browser also sends `0`, the default of 200 prefixes / 10 levels is used).
 
 ## Upload limits
 
