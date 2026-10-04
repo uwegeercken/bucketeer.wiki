@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.8.3 — 2026-10-03**
+> **Latest version: 0.8.4 — 2026-10-04**
 
 ## Features
 
@@ -17,7 +17,8 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - File upload (single or multiple files) into any configured bucket
 - Object tags via the row context menu
 - Action history for every move/delete/upload
-- Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan
+- Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan; automatic cleanup of expired and orphaned snapshot files
+- DuckDB-Quack: let a second DuckDB process (e.g. the CLI) query the in-memory cache of the last search over localhost — optional, enabled in the Settings dialog, token-based, connection URI and token in the server log
 - Key Check: verify keys from a CSV against S3
 - Text Tools: Base64 / URL encoders, timestamp conversion, JSON, SHA-256
 - Zero-config security — S3 credentials encrypted at rest

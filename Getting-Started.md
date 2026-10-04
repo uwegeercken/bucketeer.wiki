@@ -4,7 +4,7 @@
 
 ```bash
 mvn package
-java -jar target/bucketeer-0.8.3.jar
+java -jar target/bucketeer-0.8.4.jar
 ```
 
 Open [http://localhost:8444](http://localhost:8444).
@@ -15,10 +15,10 @@ The default port 8444 can be changed without recompiling:
 
 ```bash
 # command line
-java -jar target/bucketeer-0.8.3.jar --server.port=9000
+java -jar target/bucketeer-0.8.4.jar --server.port=9000
 
 # or environment variable (same priority as the command line)
-SERVER_PORT=9000 java -jar target/bucketeer-0.8.3.jar
+SERVER_PORT=9000 java -jar target/bucketeer-0.8.4.jar
 ```
 
 Open [http://localhost:9000](http://localhost:9000) then.
@@ -28,27 +28,27 @@ Open [http://localhost:9000](http://localhost:9000) then.
 Build the image (multi-stage, JDK 21):
 
 ```bash
-podman build -t bucketeer:0.8.3 .
-# or: docker build -t bucketeer:0.8.3 .
+podman build -t bucketeer:0.8.4 .
+# or: docker build -t bucketeer:0.8.4 .
 ```
 
 Run the web app — data persists in a named volume (`~/.bucketeer` inside the container):
 
 ```bash
-podman run -p 8080:8444 -v bucketeer-data:/root/.bucketeer bucketeer:0.8.3
+podman run -p 8080:8444 -v bucketeer-data:/root/.bucketeer bucketeer:0.8.4
 ```
 
 For production, pass the encryption key as an environment variable:
 
 ```bash
 podman run -p 8080:8444 -e BUCKETEER_ENCRYPTION_KEY=your-secret-key \
-  -v bucketeer-data:/root/.bucketeer bucketeer:0.8.3
+  -v bucketeer-data:/root/.bucketeer bucketeer:0.8.4
 ```
 
 Pull the ready to use image from Docker Hub:
 
 ```bash
-podman pull uwegeercken/bucketeer:0.8.3
+podman pull uwegeercken/bucketeer:0.8.4
 ```
 
 ## Test Data
@@ -56,7 +56,7 @@ podman pull uwegeercken/bucketeer:0.8.3
 Seed test data from a container — the `--seed` mode starts no web server and the container exits after the run:
 
 ```bash
-podman run --rm bucketeer:0.8.3 --seed --endpoint=http://minio:9000 \
+podman run --rm bucketeer:0.8.4 --seed --endpoint=http://minio:9000 \
   --access-key=admin --secret-key=admin123 --bucket=testdata --count=3000 --prefixes=20
 ```
 
@@ -86,7 +86,7 @@ The auto-generated key means zero configuration for personal use. For production
 
 ```bash
 export BUCKETEER_ENCRYPTION_KEY=your-secret-key
-java -jar target/bucketeer-0.8.3.jar
+java -jar target/bucketeer-0.8.4.jar
 ```
 
 > **Warning:** if the key changes or is lost, existing credentials in `~/.bucketeer/servers.json` can no longer be decrypted. Re-enter server credentials via the Configuration page in that case.
