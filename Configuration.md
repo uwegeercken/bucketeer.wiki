@@ -19,6 +19,8 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
 - **Upload**
   - **Max file size (MB)** – maximum size of a single uploaded file (default 100)
   - **Max request size (MB)** – maximum total size of an upload request (default 500)
+- **DuckDB**
+  - **Enable DuckDB Quack remote SQL access** – lets another DuckDB process (e.g. the CLI in a terminal) query the cached search results over localhost (default: off, see [DuckDB Quack](#duckdb-quack-remote-sql-access))
 - **Scan**
   - **Max prefixes per scan** – page size for the bucket prefix scan (min 10, max 5000, default 200)
   - **Max scan depth (levels)** – how many levels below a bucket can be scanned (min 1, max 50, default 10)
@@ -53,6 +55,66 @@ Set it to `1` or `0` to force sequential listing for every bucket (parallel list
 ## Upload limits
 
 The user-configurable upload limits (max file size / max request size) are enforced in the upload endpoint. A hard ceiling of **2 GB** is configured at the servlet level (`application.yml` → `spring.servlet.multipart`), so the configurable values can range freely below it. Files that exceed the configured max file size are rejected with a clear message and logged to the Action History as failed uploads.
+
+## DuckDB Quack (remote SQL access)
+
+Bucketeer keeps the results of the last search in an in-memory DuckDB database (the `objects` table). When **DuckDB Quack** is enabled in the Settings dialog, the database is exposed over DuckDB's beta [Quack protocol](https://duckdb.org/docs/current/quack) so a second DuckDB process — e.g. the DuckDB CLI in a terminal — can query the cached results with plain SQL.
+
+### Enabling
+
+Tick **Enable DuckDB Quack remote SQL access** in the Settings dialog (block **DuckDB**) and save. The flag is persisted in `~/.bucketeer/settings.json` as `duckdbQuackEnabled` (default `false`):
+
+```json
+{ "duckdbQuackEnabled": true, ... }
+```
+
+The server picks the change up on the next start. Connection details are written to the server log at startup:
+
+```
+DuckDB Quack server listening on quack:localhost:9494 (token: <token>)
+Connect from another DuckDB process: ATTACH 'quack:localhost:9494' AS bucketeer (TOKEN '<token>');
+Query samples: FROM bucketeer.objects; FROM bucketeer.query('show tables'); FROM bucketeer.query('describe objects');
+```
+
+### Configuration (`application.yml`)
+
+```yaml
+bucketeer:
+  duckdb:
+    quack:
+      port: 9494     # Quack listen port (localhost only)
+      token: ""      # empty = a random token is generated at startup
+```
+
+- **localhost only** – the server never passes `allow_other_hostname`, so DuckDB itself refuses connections from any other host.
+- **Token** – authentication is token-based. If `token` is empty, a random token is generated at startup and written to the server log together with the connect URI. Set a fixed token in `application.yml` to make the attach line stable across restarts.
+
+### Querying from the DuckDB CLI
+
+```bash
+duckdb -c "ATTACH 'quack:localhost:9494' AS bucketeer (TOKEN '<token>'); FROM bucketeer.objects LIMIT 10;"
+```
+
+Or interactively:
+
+```sql
+ATTACH 'quack:localhost:9494' AS bucketeer (TOKEN '<token>');
+FROM bucketeer.objects LIMIT 10;
+FROM bucketeer.query('show tables');
+FROM bucketeer.query('describe objects');
+```
+
+Quack is a **beta protocol**; function names and defaults may change between DuckDB versions. Bucketeer pins the DuckDB JDBC version in `pom.xml`, which absorbs most of these changes.
+
+### Self-healing cache
+
+The cached `objects` table is process-wide and lives in memory. If a Quack client **drops** the table (or any other failure leaves it missing), Bucketeer detects this and recreates the table automatically, logging an error:
+
+```
+The in-memory 'objects' table is missing - dropped by a DuckDB Quack client? Recreating the table; run a new search to refill the cache.
+```
+
+Run a new search to refill the cache. There is no UI banner for this — it is an internal recovery path only.
 
 ## Encryption key
 
