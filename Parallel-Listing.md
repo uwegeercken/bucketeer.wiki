@@ -58,11 +58,4 @@ After a search finishes, an **info icon** appears in the results header and open
 
 The report deliberately carries no wall-clock measurements — it explains the *tactic*, not the *speed*. It also costs no extra S3 requests: it is the decision the query already made, made visible. The report lives in the session and covers the last search; snapshot views, ZIP downloads and the stateless `/api/v1` endpoints do not produce one.
 
-## Where the code lives
-
-- `application/BucketeerService` — the tactic decision (`fetchAllObjects`) and both listing implementations
-- `application/PrefixProfile` — the measurement model and the decision rule (`prefersParallel`)
-- `application/PrefixAnalyzer` / `application/S3PrefixAnalyzer` — the sampling implementation, the 15-minute cache, and the test-only clock hook
-- `application/ListingReport` — the tactic report produced for every query and surfaced in the results header
-
 See [Configuration](Configuration) for the settings dialog, and [Development](Development) for the test data seeder used to reproduce structured buckets.
