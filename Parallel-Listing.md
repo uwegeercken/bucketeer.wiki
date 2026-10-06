@@ -52,10 +52,17 @@ Two server-side settings (Settings dialog → block **Query**, stored in `~/.buc
 
 If the common-prefix scan or the prefix analysis throws, the query falls back to the plain sequential listing — the analysis is an optimization, never a correctness requirement. The fallback is logged at WARN level with the reason.
 
+## Listing report
+
+After a search finishes, an **info icon** appears in the results header and opens the *Listing report* for that query: server, bucket, resolved prefix, when the listing ran, the worker count, and whether it was sequential or parallel — including *why* (favourable/unfavourable analysis, a single top-level prefix, disabled parallelism, or a fallback after a failed analysis). When a prefix analysis ran, the report also shows the measured median objects per prefix, the sample count, the top-level prefixes, and whether the analysis was reused from the 15-minute cache.
+
+The report deliberately carries no wall-clock measurements — it explains the *tactic*, not the *speed*. It also costs no extra S3 requests: it is the decision the query already made, made visible. The report lives in the session and covers the last search; snapshot views, ZIP downloads and the stateless `/api/v1` endpoints do not produce one.
+
 ## Where the code lives
 
 - `application/BucketeerService` — the tactic decision (`fetchAllObjects`) and both listing implementations
 - `application/PrefixProfile` — the measurement model and the decision rule (`prefersParallel`)
 - `application/PrefixAnalyzer` / `application/S3PrefixAnalyzer` — the sampling implementation, the 15-minute cache, and the test-only clock hook
+- `application/ListingReport` — the tactic report produced for every query and surfaced in the results header
 
 See [Configuration](Configuration) for the settings dialog, and [Development](Development) for the test data seeder used to reproduce structured buckets.
