@@ -27,6 +27,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 ## Documentation
 
 - [Getting Started](Getting-Started) — run the app (jar, Docker/Podman), custom port, test data, encryption key
+- [Environment Variables](Environment-Variables) — every variable that can be set for the jar and the container image, with defaults and precedence
 - [Configuration](Configuration) — application settings
 - [S3 Server Configuration](S3-Server-Configuration) — add, edit and test S3 servers
 - [UI & Features](UI-and-Features) — dark mode, upload, favorites & history, results, sorting, selection, move & delete, object tags, action history, bucket scan

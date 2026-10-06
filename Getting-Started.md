@@ -21,7 +21,7 @@ java -jar target/bucketeer-0.8.4.jar --server.port=9000
 SERVER_PORT=9000 java -jar target/bucketeer-0.8.4.jar
 ```
 
-Open [http://localhost:9000](http://localhost:9000) then.
+Open [http://localhost:9000](http://localhost:9000) then. All other properties of `application.yml` can be set the same way — see [Environment Variables](Environment-Variables) for the full list.
 
 ## Docker / Podman
 
@@ -44,6 +44,8 @@ For production, pass the encryption key as an environment variable:
 podman run -p 8080:8444 -e BUCKETEER_ENCRYPTION_KEY=your-secret-key \
   -v bucketeer-data:/root/.bucketeer bucketeer:0.8.4
 ```
+
+Further container variables (`TZ`, `SERVER_PORT`, relocating the state directory via `JAVA_TOOL_OPTIONS`, …) are listed in [Environment Variables](Environment-Variables).
 
 Pull the ready to use image from Docker Hub:
 
@@ -76,17 +78,4 @@ Server credentials are stored encrypted in `~/.bucketeer/servers.json`.
 
 ## Encryption key
 
-Bucketeer encrypts S3 credentials at rest. The encryption key is resolved in this order:
-
-1. **Environment variable** `BUCKETEER_ENCRYPTION_KEY` – use this for production or shared deployments
-2. **Key file** `~/.bucketeer/encryption.key` – auto-loaded if present
-3. **Auto-generated** – on first run, a random 256-bit key is generated and saved to `~/.bucketeer/encryption.key`
-
-The auto-generated key means zero configuration for personal use. For production, set the environment variable:
-
-```bash
-export BUCKETEER_ENCRYPTION_KEY=your-secret-key
-java -jar target/bucketeer-0.8.4.jar
-```
-
-> **Warning:** if the key changes or is lost, existing credentials in `~/.bucketeer/servers.json` can no longer be decrypted. Re-enter server credentials via the Configuration page in that case.
+Bucketeer encrypts S3 credentials at rest. The encryption key is resolved from the environment variable `BUCKETEER_ENCRYPTION_KEY`, the key file `~/.bucketeer/encryption.key`, or a freshly generated 256-bit key — use the environment variable for production or shared deployments. Details and examples: [Environment Variables → Encryption key](Environment-Variables#encryption-key).
