@@ -7,7 +7,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 ## Features
 
 - Browse & search paginated results, client-side filtering by name, size and last-modified date, sortable columns
-- Fast search: searches, ZIP downloads, snapshots and the REST list endpoint automatically switch between a sequential listing (flat buckets) and a parallel listing driven by a common-prefix scan (structured buckets) — same result set, much faster; worker count via `bucketeer.query.parallelism`
+- Fast search: searches, ZIP downloads, snapshots and the REST list endpoint pick the listing tactic per query — a quick prefix analysis decides between a sequential flat stream (many tiny sub-prefixes) and a parallel per-prefix harvest (large sub-prefixes); same result set, much faster; worker count via `bucketeer.query.parallelism` (see [Parallel Listing](Parallel-Listing))
 - Settings dialog: all configuration (Query, History, Snapshots, Timezone, Upload, Scan) grouped into blocks, opened from the gear icon on any page
 - Prefix templates that build S3 prefixes dynamically with functions and date placeholders
 - Bucket prefix scan: explore the common prefixes of any bucket level by level, with a clickable breadcrumb (sub-prefix counts), load-more pagination, client-side filter, and adoption of any prefix into the search field

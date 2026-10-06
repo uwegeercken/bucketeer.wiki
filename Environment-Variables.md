@@ -34,7 +34,7 @@ A few values are additionally maintained outside Spring, in `~/.bucketeer/settin
 |----------|---------|-------------|
 | `BUCKETEER_API_TOKEN` | *(empty)* | Bearer token required on all `/api/v1/**` requests. Empty = the terminal API stays open, like the rest of the app. Not persisted, evaluated at startup. See [REST API](REST-API). |
 | `BUCKETEER_ENCRYPTION_KEY` | *(generated)* | Key used to encrypt the S3 credentials in `~/.bucketeer/servers.json`. Read directly from the environment — it has no counterpart in `application.yml`. See [Encryption key](#encryption-key). |
-| `BUCKETEER_QUERY_PARALLELISM` | `4` | Worker threads used when a bucket has several top-level prefixes. `0` or `1` forces sequential listing, values above `32` are clamped. Default for the dialog field "Parallel listing threads". |
+| `BUCKETEER_QUERY_PARALLELISM` | `4` | Worker threads for parallel listing. The listing tactic is chosen per query by a prefix analysis (see [Parallel Listing](Parallel-Listing)). `0` or `1` forces sequential listing, values above `32` are clamped. Default for the dialog field "Parallel listing threads". |
 | `BUCKETEER_SCAN_MAX_PREFIXES` | `200` | Hard ceiling for prefixes per scan level, clamped to the browser's page size. `0` = no cap. |
 | `BUCKETEER_SCAN_MAX_DEPTH` | `10` | Hard ceiling for scan levels below a bucket. `0` = no cap. |
 | `BUCKETEER_DUCKDB_QUACK_PORT` | `9494` | Port of the local DuckDB Quack server. Only relevant while Quack is enabled in the dialog. |

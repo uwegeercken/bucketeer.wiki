@@ -10,6 +10,7 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
   - **Results per page** – pagination size for result sets (min 10, max 1000, default 100)
   - **Max objects per query** – stops fetching after this many objects (`0` = unlimited); the status line shows an amber "limit reached" hint when the limit is hit
   - **Parallel listing threads** – worker threads used for parallel listing (server-side, `0` or `1` = always sequential, max 32, default 4, see [Search performance](#search-performance))
+  - **Prefix analysis samples** – samples used to measure the object distribution before a query picks its listing tactic (server-side, `1`–`64`, default 8, see [Parallel Listing](Parallel-Listing))
 - **History**
   - **History size (entries)** – max entries in the search history (`0` = disabled, default 50)
   - **Filter history size (entries)** – max entries in the filter history (default 20)
@@ -26,7 +27,7 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
   - **Max prefixes per scan** – page size for the bucket prefix scan (min 10, max 5000, default 200)
   - **Max scan depth (levels)** – how many levels below a bucket can be scanned (min 1, max 50, default 10)
 
-Settings that require no server state (page size, history sizes) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits, DuckDB Quack, parallel listing threads) are persisted in `~/.bucketeer/settings.json`. This is also true for the scan options: the scan page size and max depth live per browser.
+Settings that require no server state (page size, history sizes) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits, DuckDB Quack, parallel listing threads, prefix analysis samples) are persisted in `~/.bucketeer/settings.json`. This is also true for the scan options: the scan page size and max depth live per browser.
 
 ## Scan limits
 
@@ -43,9 +44,9 @@ The values requested by the browser are clamped to these ceilings, so a single r
 
 ## Search performance
 
-Bucketeer decides per query whether listing is worth parallelizing. After a cheap common-prefix scan (one `ListObjectsV2` call with delimiter `/`) it lists a bucket with **zero or one** top-level prefix sequentially (exactly like older versions), and a bucket with **more than one** prefix in parallel: one producer walks the level, and up to `bucketeer.query.parallelism` worker threads list each common prefix recursively. The result pages are merged on a single thread, so the result set is identical to sequential listing — only faster.
+Bucketeer decides per query whether listing is worth parallelizing. After a cheap common-prefix scan (one `ListObjectsV2` call with delimiter `/`) it samples a handful of the top-level prefixes (default 8, configurable `1`–`64` as **Prefix analysis samples**), measures how many objects each holds and estimates the round-trip counts of both listing tactics. Splitting a scope into per-prefix streams only pays off when the sub-prefixes hold roughly `1000 / worker count` objects or more; scopes with many tiny sub-prefixes stay on the single flat stream, and scopes with zero or one top-level prefix are always sequential. The result pages are merged on a single thread, so the result set is identical regardless of the tactic — only the speed differs. See [Parallel Listing](Parallel-Listing) for the full decision model, the sampling cache and the failure fallbacks.
 
-The worker count is editable in the Settings dialog as **Parallel listing threads** (block **Query**, `0`–`32`) and stored in `~/.bucketeer/settings.json` as `queryParallelism`. That value applies to every browser, while the two Query options above stay per browser.
+The worker count is editable in the Settings dialog as **Parallel listing threads** (block **Query**, `0`–`32`) and stored in `~/.bucketeer/settings.json` as `queryParallelism`; the sample count is stored alongside as `querySampleSize`. Both values apply to every browser, while the two Query options above stay per browser.
 
 ```yaml
 bucketeer:
@@ -53,9 +54,9 @@ bucketeer:
     parallelism: 4   # worker threads for parallel listing (default 4)
 ```
 
-`bucketeer.query.parallelism` is the **default**: it applies as long as no value has been stored in the dialog. Once saved, the dialog value wins (`queryParallelism: -1` in `settings.json` means "not set" and hands control back to the yml value), which lets a file-based or container deployment keep the yml authoritative.
+`bucketeer.query.parallelism` is the **default**: it applies as long as no value has been stored in the dialog. Once saved, the dialog value wins (`queryParallelism: -1` in `settings.json` means "not set" and hands control back to the yml value), which lets a file-based or container deployment keep the yml authoritative. `querySampleSize` intentionally has no yml counterpart; `-1` resets it to the built-in default of 8.
 
-Set the value to `1` or `0` to force sequential listing for every bucket (parallel listing is only used for values `>= 2`). The number of workers is additionally capped at 32, so values above 32 are clamped.
+Set the value to `1` or `0` to force sequential listing for every scope (the parallel listing and the prefix analysis are only used for values `>= 2`). The number of workers is additionally capped at 32, so values above 32 are clamped.
 
 ## Upload limits
 
