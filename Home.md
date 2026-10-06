@@ -2,12 +2,13 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.8.4 — 2026-10-04**
+> **Latest version: 0.9.0 — 2026-10-06**
 
 ## Features
 
 - Browse & search paginated results, client-side filtering by name, size and last-modified date, sortable columns
 - Fast search: searches, ZIP downloads, snapshots and the REST list endpoint pick the listing tactic per query — a quick prefix analysis decides between a sequential flat stream (many tiny sub-prefixes) and a parallel per-prefix harvest (large sub-prefixes); same result set, much faster; worker count via `bucketeer.query.parallelism` (see [Parallel Listing](Parallel-Listing))
+- Listing report: after each search an info icon next to the result status opens a report with server, bucket, resolved prefix, search time, worker count and which listing tactic ran (sequential or parallel) — including the reason and, when an analysis ran, the measured median objects per prefix and whether it was reused from the cache
 - Settings dialog: all configuration (Query, History, Snapshots, Timezone, Upload, Scan) grouped into blocks, opened from the gear icon on any page
 - Prefix templates that build S3 prefixes dynamically with functions and date placeholders
 - Bucket prefix scan: explore the common prefixes of any bucket level by level, with a clickable breadcrumb (sub-prefix counts), load-more pagination, client-side filter, and adoption of any prefix into the search field
