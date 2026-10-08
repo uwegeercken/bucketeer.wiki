@@ -4,7 +4,7 @@
 
 ```bash
 mvn package
-java -jar target/bucketeer-0.9.0.jar
+java -jar target/bucketeer-0.9.1.jar
 ```
 
 Open [http://localhost:8444](http://localhost:8444).
@@ -15,10 +15,10 @@ The default port 8444 can be changed without recompiling:
 
 ```bash
 # command line
-java -jar target/bucketeer-0.9.0.jar --server.port=9000
+java -jar target/bucketeer-0.9.1.jar --server.port=9000
 
 # or environment variable (same priority as the command line)
-SERVER_PORT=9000 java -jar target/bucketeer-0.9.0.jar
+SERVER_PORT=9000 java -jar target/bucketeer-0.9.1.jar
 ```
 
 Open [http://localhost:9000](http://localhost:9000) then. All other properties of `application.yml` can be set the same way — see [Environment Variables](Environment-Variables) for the full list.
@@ -28,21 +28,21 @@ Open [http://localhost:9000](http://localhost:9000) then. All other properties o
 Build the image (multi-stage, JDK 21):
 
 ```bash
-podman build -t bucketeer:0.9.0 .
-# or: docker build -t bucketeer:0.9.0 .
+podman build -t bucketeer:0.9.1 .
+# or: docker build -t bucketeer:0.9.1 .
 ```
 
 Run the web app — data persists in a named volume (`~/.bucketeer` inside the container):
 
 ```bash
-podman run -p 8080:8444 -v bucketeer-data:/root/.bucketeer bucketeer:0.9.0
+podman run -p 8080:8444 -v bucketeer-data:/root/.bucketeer bucketeer:0.9.1
 ```
 
 For production, pass the encryption key as an environment variable:
 
 ```bash
 podman run -p 8080:8444 -e BUCKETEER_ENCRYPTION_KEY=your-secret-key \
-  -v bucketeer-data:/root/.bucketeer bucketeer:0.9.0
+  -v bucketeer-data:/root/.bucketeer bucketeer:0.9.1
 ```
 
 Further container variables (`TZ`, `SERVER_PORT`, relocating the state directory via `JAVA_TOOL_OPTIONS`, …) are listed in [Environment Variables](Environment-Variables).
@@ -50,7 +50,7 @@ Further container variables (`TZ`, `SERVER_PORT`, relocating the state directory
 Pull the ready to use image from Docker Hub:
 
 ```bash
-podman pull uwegeercken/bucketeer:0.9.0
+podman pull uwegeercken/bucketeer:0.9.1
 ```
 
 ## Test Data
@@ -58,7 +58,7 @@ podman pull uwegeercken/bucketeer:0.9.0
 Seed test data from a container — the `--seed` mode starts no web server and the container exits after the run:
 
 ```bash
-podman run --rm bucketeer:0.9.0 --seed --endpoint=http://minio:9000 \
+podman run --rm bucketeer:0.9.1 --seed --endpoint=http://minio:9000 \
   --access-key=admin --secret-key=admin123 --bucket=testdata --count=3000 --prefixes=20
 ```
 

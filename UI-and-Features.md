@@ -57,6 +57,8 @@ The combobox input at the top of the page searches both favorites and history as
 - how long the query took and at what wall-clock time it finished, e.g. `[14:32:05] · 12.4s`
 - an amber `limit reached` hint when the configured **max objects** limit stopped the query early
 
+**Aborting a query:** the search button (magnifier) doubles as the cancel button — while a search is running it turns into a cancel (✕) icon. Clicking it again stops the listing at the next page boundary (in parallel mode the worker threads are shut down), flips the query to *cancelled* and shows `1250 objects loaded. – Query cancelled` in amber. The partial results are discarded — the results table stays empty and the next search starts fresh. Very small queries may finish before the toggle is noticed; the search then completes normally and the icon reverts to the magnifier.
+
 **Clear results (× icon):** the button on the right side of the results title bar empties the results table and resets the query session (search form, favorites and history stay untouched). Use it to start fresh without navigating away — a re-render of the page keeps the results cleared.
 
 When a **snapshot is loaded into the results** (see [Snapshots](Snapshots)), the status line shows the snapshot's save date and time instead of a load duration.
