@@ -10,7 +10,7 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
   - **Results per page** – pagination size for result sets (min 10, max 1000, default 100)
   - **Max objects per query** – stops fetching after this many objects (`0` = unlimited); the status line shows an amber "limit reached" hint when the limit is hit
   - **Parallel listing threads** – worker threads used for parallel listing (server-side, `0` or `1` = always sequential, max 32, default 4, see [Search performance](#search-performance))
-  - **Prefix analysis samples** – samples used to measure the object distribution before a query picks its listing tactic (server-side, `1`–`64`, default 8, see [Parallel Listing](Parallel-Listing))
+  - **Prefix analysis samples** – samples used to measure the object distribution before a query picks its listing strategy (server-side, `1`–`64`, default 8, see [Parallel Listing](Parallel-Listing))
 - **History**
   - **History size (entries)** – max entries in the search history (`0` = disabled, default 50)
   - **Filter history size (entries)** – max entries in the filter history (default 20)
@@ -44,7 +44,7 @@ The values requested by the browser are clamped to these ceilings, so a single r
 
 ## Search performance
 
-Bucketeer decides per query whether listing is worth parallelizing. After a cheap common-prefix scan (one `ListObjectsV2` call with delimiter `/`) it samples a handful of the top-level prefixes (default 8, configurable `1`–`64` as **Prefix analysis samples**), measures how many objects each holds and estimates the round-trip counts of both listing tactics. Splitting a scope into per-prefix streams only pays off when the sub-prefixes hold roughly `1000 / worker count` objects or more; scopes with many tiny sub-prefixes stay on the single flat stream, and scopes with zero or one top-level prefix are always sequential. The result pages are merged on a single thread, so the result set is identical regardless of the tactic — only the speed differs. See [Parallel Listing](Parallel-Listing) for the full decision model, the sampling cache and the failure fallbacks.
+Bucketeer decides per query whether listing is worth parallelizing. After a cheap common-prefix scan (one `ListObjectsV2` call with delimiter `/`) it samples a handful of the top-level prefixes (default 8, configurable `1`–`64` as **Prefix analysis samples**), measures how many objects each holds and estimates the round-trip counts of both listing strategys. Splitting a scope into per-prefix streams only pays off when the sub-prefixes hold roughly `1000 / worker count` objects or more; scopes with many tiny sub-prefixes stay on the single flat stream, and scopes with zero or one top-level prefix are always sequential. The result pages are merged on a single thread, so the result set is identical regardless of the strategy — only the speed differs. See [Parallel Listing](Parallel-Listing) for the full decision model, the sampling cache and the failure fallbacks.
 
 The worker count is editable in the Settings dialog as **Parallel listing threads** (block **Query**, `0`–`32`) and stored in `~/.bucketeer/settings.json` as `queryParallelism`; the sample count is stored alongside as `querySampleSize`. Both values apply to every browser, while the two Query options above stay per browser.
 
