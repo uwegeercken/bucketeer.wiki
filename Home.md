@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.9.3 — 2026-10-10**
+> **Latest version: 0.9.4 — 2026-10-11**
 
 ## Features
 
@@ -12,6 +12,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - Abort query: the search button doubles as a cancel toggle — while a search is running it turns into a cancel icon; clicking it again stops the listing at the next page boundary (worker threads are shut down in parallel mode), the partial results are discarded and the status line shows how many objects were already loaded
 - Settings dialog: all configuration (Query, History, Snapshots, Timezone, Upload, Scan) grouped into blocks, opened from the gear icon on any page
 - Prefix templates that build S3 prefixes dynamically with functions and date placeholders
+- Prefix variables: define reusable named templates (`@{name}`) in the settings dialog and reference them in the search prefix — resolved before the query, reusable across buckets, validated live in an editor with a test bucket / prefix / key preview
 - Bucket prefix scan: explore the common prefixes of any bucket level by level, with a clickable breadcrumb (sub-prefix counts), load-more pagination, client-side filter, and adoption of any prefix into the search field
 - Favorites & history for quick reuse of common searches
 - Selection & bulk download as ZIP
@@ -20,7 +21,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - Object tags via the row context menu
 - Action history for every move/delete/upload
 - Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan; automatic cleanup of expired and orphaned snapshot files
-- DuckDB-Quack: let a second DuckDB process (e.g. the CLI) query the in-memory cache of the last search over localhost — optional, enabled in the Settings dialog, token-based, connection URI and token in the server log
+- DuckDB-Quack: let a second DuckDB process (e.g. the CLI) query the in-memory cache of the last search over localhost — optional, enabled in the Settings dialog, token-based, connection URI and token in the server log; an `objects_enriched` view adds a local-time timestamp and the parts year / month / day / hour / minute / second for grouping by day or hour
 - Key Check: verify keys from a CSV against S3
 - Text Tools: Base64 / URL encoders, timestamp conversion, JSON, SHA-256, with in-place find & replace (incl. regular expressions) and input/output areas that can be enlarged to the full dialog
 - Zero-config security — S3 credentials encrypted at rest

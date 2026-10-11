@@ -7,14 +7,14 @@ Bucketeer exposes a small, **read-only, stateless REST API** for terminal / scri
 By default the API is open, like the rest of the app (intended for a local single-user tool). To require authentication on `/api/v1/**`, set a token at startup:
 
 ```bash
-java -jar bucketeer-0.9.3.jar --bucketeer.api-token=<token>
+java -jar bucketeer-0.9.4.jar --bucketeer.api-token=<token>
 ```
 
 or via the environment:
 
 ```bash
 export BUCKETEER_API_TOKEN=<token>
-java -jar bucketeer-0.9.3.jar
+java -jar bucketeer-0.9.4.jar
 ```
 
 With a token configured, every `/api/v1/` request must send:
@@ -25,7 +25,7 @@ Authorization: Bearer <token>
 
 Requests without a valid token are answered with `401 {"error":"Unauthorized"}`. The token is a plain opaque string (not a JWT) and is never persisted; the UI is unaffected.
 
-> **Note:** if the app is exposed beyond `localhost` (e.g. via a Docker port mapping), bind it to localhost only, e.g. `java -jar bucketeer-0.9.3.jar --server.address=127.0.0.1`, and keep the token secret.
+> **Note:** if the app is exposed beyond `localhost` (e.g. via a Docker port mapping), bind it to localhost only, e.g. `java -jar bucketeer-0.9.4.jar --server.address=127.0.0.1`, and keep the token secret.
 
 ## Endpoints
 
