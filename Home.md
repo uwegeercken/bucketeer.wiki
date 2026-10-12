@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.9.4 — 2026-10-11**
+> **Latest version: 0.9.5 — 2026-10-12**
 
 ## Features
 
@@ -20,9 +20,9 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - File upload (single or multiple files) into any configured bucket
 - Object tags via the row context menu
 - Action history for every move/delete/upload
-- Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan; automatic cleanup of expired and orphaned snapshot files
+- Snapshots of query results, compared over time (added / removed / changed); saved results can be loaded back into the results table for filtering without a new S3 scan; a snapshot can be exported as CSV (prefix + key, or full data); automatic cleanup of expired and orphaned snapshot files
 - DuckDB-Quack: let a second DuckDB process (e.g. the CLI) query the in-memory cache of the last search over localhost — optional, enabled in the Settings dialog, token-based, connection URI and token in the server log; an `objects_enriched` view adds a local-time timestamp and the parts year / month / day / hour / minute / second for grouping by day or hour
-- Key Check: verify keys from a CSV against S3
+- Key Check: verify keys from a CSV against S3 — runs in the background with a progress display and a cancel button, with paged, filterable results (existing / missing / errors)
 - Text Tools: Base64 / URL encoders, timestamp conversion, JSON, SHA-256, with in-place find & replace (incl. regular expressions) and input/output areas that can be enlarged to the full dialog
 - Zero-config security — S3 credentials encrypted at rest
 - Built on Spring Boot 4 (Java 21); UI in German / English / Spanish; dark mode

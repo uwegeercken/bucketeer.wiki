@@ -21,6 +21,13 @@ Snapshots save the complete result set of a query (all objects under the searche
 **Diff export:**
 - After comparing two snapshots, the diff can be downloaded as CSV
 
+**Snapshot CSV export:**
+- Each snapshot row's &#8942; context menu offers two one-click CSV exports:
+  - **Export as CSV (prefix + key)** – two columns `prefix,key` (the prefix is everything up to and including the last `/`; empty when the key has no `/`), ordered by the full key. Formatted so the file can be re-imported into [Key Check](Key-Check) — remember to tick *has header row* there
+  - **Export as CSV (parquet schema)** – the full snapshot schema `key,bucket,size_bytes,last_modified,etag`
+- Both files are UTF-8, comma separated, with a header row
+- **Known limitation:** a prefix or key that itself contains a comma is written as a quoted field (RFC 4180). Key Check's importer splits on the delimiter without honouring quotes, so such a file cannot be re-imported — use a delimiter that does not occur in the data there
+
 **Retention:**
 - Snapshots are automatically cleaned up after a configurable number of days
 - Default: 30 days, configurable in **Settings** (`/settings`)
