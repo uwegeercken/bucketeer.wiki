@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 0.9.5 — 2026-10-12**
+> **Latest version: 0.9.7 — 2026-10-22**
 
 ## Features
 
@@ -15,6 +15,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - Prefix variables: define reusable named templates (`@{name}`) in the settings dialog and reference them in the search prefix — resolved before the query, reusable across buckets, validated live in an editor with a test bucket / prefix / key preview
 - Bucket prefix scan: explore the common prefixes of any bucket level by level, with a clickable breadcrumb (sub-prefix counts), load-more pagination, client-side filter, and adoption of any prefix into the search field
 - Favorites & history for quick reuse of common searches
+- Searchable bucket list: the bucket selector on the main page is a combobox — typing filters the buckets by name (substring match), the matching buckets are listed live, arrow keys + Enter (or a click) select one, Escape restores the current selection and the entry `--` clears the bucket; if a bucket name is too long for the field, hovering over it shows the full name as a tooltip
 - Selection & bulk download as ZIP
 - Move & delete objects (single and batch)
 - File upload (single or multiple files) into any configured bucket
