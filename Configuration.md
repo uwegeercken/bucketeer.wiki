@@ -16,7 +16,8 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
   - **Filter history size (entries)** – max entries in the filter history (default 20)
 - **Snapshots**
   - **Snapshot retention (days)** – snapshots older than this are automatically deleted (`0` = never delete, default 30)
-- **Timezone**
+- **Display**
+  - **Size unit** – KB, MB or GB for the size filters, the size column of the results and the key check, and the size filters shown in the selection (default KB, stored per browser)
   - **Timezone** – used for displaying timestamps and for interpreting the date filters (default: system timezone)
 - **Upload**
   - **Max file size (MB)** – maximum size of a single uploaded file (default 100)
@@ -27,7 +28,7 @@ The **Settings** dialog — opened from the gear icon in the header on every pag
   - **Max prefixes per scan** – page size for the bucket prefix scan (min 10, max 5000, default 200)
   - **Max scan depth (levels)** – how many levels below a bucket can be scanned (min 1, max 50, default 10)
 
-Settings that require no server state (page size, history sizes) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits, DuckDB Quack, parallel listing threads, prefix analysis samples) are persisted in `~/.bucketeer/settings.json`. This is also true for the scan options: the scan page size and max depth live per browser.
+Settings that require no server state (page size, history sizes, size unit) are stored in the browser's `localStorage`. The server-side settings (retention, timezone, upload limits, DuckDB Quack, parallel listing threads, prefix analysis samples) are persisted in `~/.bucketeer/settings.json`. This is also true for the scan options: the scan page size and max depth live per browser.
 
 ## Scan limits
 
