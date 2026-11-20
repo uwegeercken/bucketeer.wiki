@@ -39,7 +39,7 @@ A few values are additionally maintained outside Spring, in `~/.bucketeer/settin
 | `BUCKETEER_SCAN_MAX_DEPTH` | `10` | Hard ceiling for scan levels below a bucket. `0` = no cap. |
 | `BUCKETEER_DUCKDB_QUACK_PORT` | `9494` | Port of the local DuckDB Quack server. Only relevant while Quack is enabled in the dialog. |
 | `BUCKETEER_DUCKDB_QUACK_TOKEN` | *(generated)* | Token for the Quack connection URI. Empty = a new random token on every start; set a value to keep it stable. The URI and token are written to the server log when the server starts. |
-| `BUCKETEER_VERSION` | `1.0.0` | Version string shown in the footer and on `/help`. Build stamp only — changing it alters no behaviour. |
+| `BUCKETEER_VERSION` | `1.1.0` | Version string shown in the footer and on `/help`. Build stamp only — changing it alters no behaviour. |
 | `BUCKETEER_RELEASE_DATE` | `2026-10-04` | Release date shown next to the version. Build stamp only. |
 
 ## Spring Boot and servlet variables
@@ -72,7 +72,7 @@ podman run -p 8080:8444 \
   -e TZ=Europe/Berlin \
   -e BUCKETEER_ENCRYPTION_KEY=your-secret-key \
   -v bucketeer-data:/root/.bucketeer \
-  bucketeer:1.0.0
+  bucketeer:1.1.0
 ```
 
 The state directory is `~/.bucketeer` — `/root/.bucketeer` in the image, which runs as root. Mount a volume there (as above) or relocate it with `JAVA_TOOL_OPTIONS=-Duser.home=/data` plus a volume on `/data`. The seed mode for test data is documented in [Getting Started](Getting-Started).
@@ -89,7 +89,7 @@ The auto-generated key means zero configuration for personal use. For production
 
 ```bash
 export BUCKETEER_ENCRYPTION_KEY=your-secret-key
-java -jar bucketeer-1.0.0.jar
+java -jar bucketeer-1.1.0.jar
 ```
 
 > **Warning:** if the key changes or is lost, existing credentials in `~/.bucketeer/servers.json` can no longer be decrypted. Re-enter server credentials via the [Configuration page](S3-Server-Configuration) in that case.

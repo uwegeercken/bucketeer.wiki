@@ -2,7 +2,7 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 1.0.0 — 2026-11-15**
+> **Latest version: 1.1.0 — 2026-11-20**
 
 ## Features
 
@@ -18,7 +18,7 @@ A web-based **S3 object browser** for any S3-compatible server — list, filter,
 - Searchable bucket list: the bucket selector on the main page is a combobox — typing filters the buckets by name (substring match), the matching buckets are listed live, arrow keys + Enter (or a click) select one, Escape restores the current selection and the entry `--` clears the bucket; if a bucket name is too long for the field, hovering over it shows the full name as a tooltip
 - Object preview: open an object in a preview dialog with text search and maximize / restore
 - Server order: arrange the configured S3 servers by drag and drop on the server configuration page — the server dropdown follows this order; the selected server is remembered across session timeouts and restarts
-- Selection & bulk download as ZIP
+- Selection & bulk download as ZIP — objects are fetched in parallel (8–32 workers from `bucketeer.query.parallelism`), so large selections of small objects download many times faster
 - Move & delete objects (single and batch)
 - File upload (single or multiple files) into any configured bucket
 - Object tags via the row context menu

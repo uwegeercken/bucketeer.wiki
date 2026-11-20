@@ -59,6 +59,8 @@ bucketeer:
 
 Set the value to `1` or `0` to force sequential listing for every scope (the parallel listing and the prefix analysis are only used for values `>= 2`). The number of workers is additionally capped at 32, so values above 32 are clamped.
 
+ZIP downloads (selection and `/api/v1/download/prefix`) use the same value for fetching the objects in parallel, but with at least 8 and at most 32 workers — a GET for a small object is bound by latency, so even a sequential listing setting (`0`/`1`) downloads with 8 workers.
+
 ## Upload limits
 
 The user-configurable upload limits (max file size / max request size) are enforced in the upload endpoint. A hard ceiling of **2 GB** is configured at the servlet level (`application.yml` → `spring.servlet.multipart`), so the configurable values can range freely below it. Files that exceed the configured max file size are rejected with a clear message and logged to the Action History as failed uploads.
