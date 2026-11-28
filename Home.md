@@ -2,8 +2,6 @@
 
 A web-based **S3 object browser** for any S3-compatible server — list, filter, sort, download, move, delete and compare objects in your browser.
 
-> **Latest version: 1.1.0 — 2026-11-20**
-
 ## Features
 
 - Browse & search paginated results, client-side filtering by name, size and last-modified date, sortable columns; sizes shown and filtered in KB, MB or GB (display setting)
