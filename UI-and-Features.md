@@ -31,6 +31,7 @@ The per-browser **max prefixes per scan** (i.e. page size) and **max scan depth*
 The upload button (&#8595; arrow) in the navigation bar opens a dialog to upload local files
 to any configured server and bucket. Choose server, bucket and an optional prefix
 (suggestions from your favorites and search history), then pick one or more files.
+Uploads to a server marked as [read-only](S3-Server-Configuration#read-only-servers) are refused with a message.
 
 <!-- Screenshot: docs/screenshots/upload.png -->
 
@@ -103,10 +104,12 @@ Both actions also work as **batch operations** on the selection page (`/cart`). 
 
 Every action (successful, skipped or failed) is recorded in the **Action History**.
 
+On a server marked as [read-only](S3-Server-Configuration#read-only-servers), move and delete — single and batch — are refused: the dialog shows a message and the action is cancelled.
+
 ## Object Tags
 
 Every result row has a **&#8942; button** that opens the row context menu; right-clicking the row does the same. The menu offers download, copy download link, show tags, move and delete. The read-only **tags dialog** shows the S3 tags of the object, fetched live from the server (key/value pairs); an object without tags shows "no tags" instead of an error. Seeded test data is tagged with `type=testdata` and `loader=seedrunner`. The same context menu pattern is used consistently on the **Key Check** and **Snapshots** pages for their per-row actions.
 
 ## Action History (`/history`)
 
-Every move, delete and upload is logged as an audit entry in `~/.bucketeer/actions/actions.jsonl` with timestamp, action (move/delete/upload), origin (results/selection), server, bucket, source key, status (moved/skipped/deleted/uploaded/failed), and for failed operations the error message. On the Action History page you can review the log, clear it, or download it as JSON.
+Every move, delete and upload is logged as an audit entry in `~/.bucketeer/actions/actions.jsonl` with timestamp, action (move/delete/upload), origin (results/selection), server, bucket, source key, status (moved/skipped/deleted/uploaded/failed), and for failed operations the error message. On the Action History page you can review the log, clear it, or download it as JSON. Undoing a move is refused when the entry's server is marked as [read-only](S3-Server-Configuration#read-only-servers).
