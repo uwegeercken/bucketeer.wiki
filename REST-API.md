@@ -88,12 +88,27 @@ curl -o file.txt "http://localhost:8444/api/v1/download?server=Minio%20Local&buc
 
 ### `GET /api/v1/download/prefix?server=<name>&bucket=<bucket>&prefix=<prefix>&key=<key>&maxObjects=<n>`
 
-Streams **all matching objects as a ZIP**, preserving each object's full key as the entry path (directory keys skipped, same wildcard/filter semantics as `list`). Useful for pulling a whole prefix tree into scripts, e.g.:
+Streams **all matching objects as a ZIP** (same wildcard/filter semantics as `list`). Useful for pulling a whole prefix tree into scripts.
+
+The file is named `bucketeer-api-<yyyyMMdd_HHmmss>.zip`. Inside, every object is stored as `<zip name>/<bucket>/<full key>`, the same layout as the selection ZIP in the UI:
+
+```
+bucketeer-api-20261210_173012/
+└── bucketeer-test/
+    └── testdata/events/shard-00/event1
+```
+
+- Unpacking yields a single folder named like the ZIP file (without `.zip`); bucket and prefix are kept as folders below it.
+- Directory keys (ending in `/`) are skipped.
+- Key paths are sanitised: `\` becomes `/`; empty, `.` and `..` segments are dropped, so no entry can end up outside the ZIP's folder.
 
 ```bash
-curl -o download.zip "http://localhost:8444/api/v1/download/prefix?server=Minio%20Local&bucket=bucketeer-test&prefix=testdata/events/"
-unzip -l download.zip
+# -OJ keeps the server's file name, so it matches the folder inside
+curl -OJ "http://localhost:8444/api/v1/download/prefix?server=Minio%20Local&bucket=bucketeer-test&prefix=testdata/events/"
+unzip -l bucketeer-api-*.zip
 ```
+
+With `curl -o <name>.zip` you choose the file name yourself. The folder inside is still `bucketeer-api-<timestamp>`.
 
 ## Design notes / limits
 

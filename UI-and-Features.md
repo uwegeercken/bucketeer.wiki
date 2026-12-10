@@ -89,6 +89,8 @@ The selection lets you collect objects across multiple searches as **batches** a
 - Move / delete / download are blocked when the selection spans **multiple servers or buckets**
 - **Clear selection** removes all batches
 
+**ZIP layout:** the download is named `bucketeer-cart-<yyyyMMdd_HHmmss>.zip` and stores every object as `<zip name>/<bucket>/<full key>`, so unpacking yields one folder named like the ZIP file, with bucket and prefixes kept as folders below it. All selected batches form **one set**: an object contained in several batches is written only once. Directory keys (ending in `/`) are skipped, and `.`/`..` segments are dropped from key paths. To get batches as separate sets, download them one at a time.
+
 The selection persists across searches and page navigations within the same session.
 Duplicate batches (same server, bucket, and key set) are not added twice.
 
